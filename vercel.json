@@ -2,12 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/api/catalog/:file",
-      "destination": "/api/catalog?file=:file"
-    }
-  ],
   "functions": {
     "api/catalog.js": {
       "includeFiles": "api/_catalog/**"

@@ -10,7 +10,7 @@ async function ensureCatalogLoaded() {
   if (CATALOG.length && buildStandaloneHtml) return true;
   if (!catalogLoadPromise) {
     catalogLoadPromise = (async () => {
-      const mod = await import("/api/catalog/bundle.js");
+      const mod = await import("/api/catalog?file=bundle.js");
       buildStandaloneHtml = mod.buildStandaloneHtml;
       buildProjectFiles = mod.buildProjectFiles;
       pascalName = mod.pascalName;
