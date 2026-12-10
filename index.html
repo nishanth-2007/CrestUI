@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CrestUI — Open Motion Templates, Components, Shaders &amp; UI Library</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+  <script>
+    if (window.location.search.indexOf("preview=") !== -1) document.documentElement.style.visibility = "hidden";
+    try {
+      var _h = JSON.parse(localStorage.getItem("crestui_auth_hint") || "null");
+      if (_h && _h.email) document.documentElement.dataset.auth = "in";
+    } catch (e) { }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+
+<body>
+  <!-- Top Info Strip -->
+  <div class="top-banner">
+    <span class="guest-only">100% Free &amp; Open Code — Log in or sign up to preview templates, inspect code &amp;
+      download ZIPs.</span>
+    <a href="/login" class="top-banner-link guest-only">Log in to unlock &rarr;</a>
+    <span class="auth-only">100% Free &amp; Open Code — View, copy &amp; download every template as HTML or ZIP.</span>
+    <a href="#library" class="top-banner-link auth-only">Explore library &rarr;</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary">
+      <a href="#top" class="brand" data-nav="all">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">CrestUI</span>
+
+      </a>
+
+      <div id="nav-links" class="nav-links" role="tablist" aria-label="Library sections">
+        <button class="nav-link active" data-section="all" role="tab" aria-selected="true">All</button>
+        <button class="nav-link" data-section="websites" role="tab" aria-selected="false">Full Websites</button>
+        <button class="nav-link" data-section="templates" role="tab" aria-selected="false">Templates</button>
+        <button class="nav-link" data-section="components" role="tab" aria-selected="false">Components</button>
+        <button class="nav-link" data-section="shaders" role="tab" aria-selected="false">Shaders</button>
+        <button class="nav-link" data-section="sections" role="tab" aria-selected="false">Sections</button>
+        <button class="nav-link" data-section="ui" role="tab" aria-selected="false">UI Screens</button>
+      </div>
+
+      <div class="nav-right">
+        <div id="nav-auth-buttons" class="nav-actions">
+          <a id="login-btn" href="/login" class="btn-secondary-sm">Log in</a>
+          <a id="signup-btn" href="/signup" class="btn-primary-sm">Sign up</a>
+        </div>
+        <div id="nav-user-pill" class="nav-actions hidden">
+          <span id="nav-user-name" class="user-pill"></span>
+          <button id="logout-btn" class="btn-secondary-sm" type="button">Log out</button>
+        </div>
+        <script>
+          try {
+            var _u = JSON.parse(localStorage.getItem("crestui_auth_hint") || "null");
+            if (_u && _u.email) {
+              document.getElementById("nav-auth-buttons").classList.add("hidden");
+              document.getElementById("nav-user-pill").classList.remove("hidden");
+              document.getElementById("nav-user-name").textContent = _u.username || _u.name || _u.email.split("@")[0];
+            }
+          } catch (e) { }
+        </script>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <svg class="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="hero-content">
+
+
+        <h1 class="hero-title">
+          Ship websites that <em>move like the tide.</em>
+        </h1>
+        <p class="hero-subtitle">
+          An open library of scroll-driven templates, interactive components, GPU shaders, page sections, and UI
+          screens.
+          <span class="guest-only">Sign in for free to preview every build live, inspect the complete source code, copy
+            the AI rebuild prompt, or download the full project ZIP.</span>
+          <span class="auth-only">Preview every build live, inspect the complete source code, copy the AI rebuild
+            prompt, or download the full project ZIP — completely free.</span>
+        </p>
+        <div class="hero-cta-row">
+          <a href="/login" class="btn-primary guest-only">Log in to view templates &amp; code &rarr;</a>
+          <a href="/signup" class="btn-secondary guest-only">Create free account</a>
+          <a href="#library" class="btn-primary auth-only">Browse the library &rarr;</a>
+          <button id="random-preview-btn" class="btn-secondary auth-only" type="button">Surprise me (live preview)</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="stat-total">48</strong>
+            <span>Original builds</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-categories">9</strong>
+            <span>Categories</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Free code &amp; ZIP download</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>HTML5</span><span>&diams;</span>
+          <span>CSS3</span><span>&diams;</span>
+          <span>Vanilla JS</span><span>&diams;</span>
+          <span>React</span><span>&diams;</span>
+          <span>Canvas 2D</span><span>&diams;</span>
+          <span>WebGL / GLSL</span><span>&diams;</span>
+          <span>Scroll Physics</span><span>&diams;</span>
+          <span>SVG Motion</span><span>&diams;</span>
+          <span>Web Audio</span><span>&diams;</span>
+          <span>HTML5</span><span>&diams;</span>
+          <span>CSS3</span><span>&diams;</span>
+          <span>Vanilla JS</span><span>&diams;</span>
+          <span>React</span><span>&diams;</span>
+          <span>Canvas 2D</span><span>&diams;</span>
+          <span>WebGL / GLSL</span><span>&diams;</span>
+          <span>Scroll Physics</span><span>&diams;</span>
+          <span>SVG Motion</span><span>&diams;</span>
+          <span>Web Audio</span><span>&diams;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library Explorer -->
+    <section id="library" class="library-section">
+      <div class="library-header">
+        <div>
+          <p class="eyebrow" id="library-eyebrow">The complete open library</p>
+          <h2 class="section-heading" id="library-heading">Every template, component &amp; shader — free to download
+          </h2>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input id="search-input" type="text" autocomplete="off"
+            placeholder="Search templates, e.g. koi, aurora, 3D, shader, footer..." aria-label="Search library" />
+          <button id="clear-search-btn" class="clear-search-btn hidden" type="button"
+            aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filters-bar">
+        <div class="filter-group" id="category-pills" role="group" aria-label="Filter by category">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Results Grid -->
+      <div id="library-grid" class="library-grid" aria-live="polite">
+        <!-- Cards injected by js/app.js -->
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p id="empty-text">No builds matched your filter.</p>
+        <button id="reset-filters-btn" class="btn-secondary" type="button">Reset filters</button>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow (shown before login only) -->
+    <section class="workflow-section guest-only">
+      <div class="workflow-header">
+        <div>
+          <p class="eyebrow">The workflow &middot; 01 / 03</p>
+          <h2 class="section-heading">Preview, inspect, download.</h2>
+          <p class="workflow-sub">No subscription walls, no daily limits. Click any card to interact with it live and
+            grab
+            the source.</p>
+        </div>
+        <button id="open-how-it-works" class="btn-highlight" type="button">How it works</button>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card">
+          <span class="step-num">01</span>
+          <h3>Test live in browser</h3>
+          <p>Every template, shader, and component runs in a real interactive sandbox right in the modal so you can
+            scroll, drag, click, and type before downloading.</p>
+        </article>
+        <article class="workflow-card">
+          <span class="step-num">02</span>
+          <h3>Copy code or AI prompt</h3>
+          <p>Switch between clean HTML/CSS/JS, a React component version, or a structured AI rebuild prompt for Claude,
+            Cursor, or v0.</p>
+        </article>
+        <article class="workflow-card">
+          <span class="step-num">03</span>
+          <h3>Download standalone or ZIP</h3>
+          <p>Download a single self-contained <code>.html</code> file that opens directly in any browser, or export a
+            full <code>.zip</code> project folder.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">CrestUI</span>
+        </div>
+        <p class="footer-copy">
+          Original open-source motion templates, shaders, components, sections, and UI screens. Built from scratch with
+          zero paywalls.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span>All templates &amp; workflow info free after sign in</span>
+        <span>&middot;</span>
+        <span>Self-authored original code</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Detail + Code + Download Modal -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-badges">
+            <span id="modal-section-badge" class="badge"></span>
+            <span id="modal-category-badge" class="badge badge-muted"></span>
+            <span id="modal-origin-badge" class="badge badge-free"></span>
+          </div>
+          <h2 id="modal-title">Template Name</h2>
+        </div>
+
+        <div class="modal-actions">
+          <button id="download-html-btn" class="btn-secondary-sm" type="button"
+            title="Download single runnable HTML file">
+            Download .HTML
+          </button>
+          <button id="download-zip-btn" class="btn-primary-sm" type="button" title="Download full project ZIP">
+            Download .ZIP
+          </button>
+          <button id="close-modal-btn" class="btn-icon" type="button" aria-label="Close modal">&times;</button>
+        </div>
+      </header>
+
+      <div class="modal-tabs" role="tablist" aria-label="Template view mode">
+        <button class="modal-tab active" data-tab="preview" role="tab" aria-selected="true" type="button">Live
+          Preview</button>
+        <button class="modal-tab" data-tab="html" role="tab" aria-selected="false" type="button">HTML / CSS /
+          JS</button>
+        <button class="modal-tab" data-tab="react" role="tab" aria-selected="false" type="button">React
+          Component</button>
+        <button class="modal-tab" data-tab="prompt" role="tab" aria-selected="false" type="button">AI Rebuild
+          Prompt</button>
+        <button class="modal-tab modal-tab-details" data-tab="details" role="tab" aria-selected="false"
+          type="button">Details</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Preview Pane -->
+        <div id="pane-preview" class="tab-pane active">
+          <div class="preview-toolbar">
+            <span id="preview-hint" class="preview-hint">Interactive live preview — try clicking, scrolling, or moving
+              your cursor inside.</span>
+            <div class="preview-toolbar-actions">
+              <button id="reload-preview-btn" class="btn-ghost-xs" type="button">Reload preview</button>
+              <button id="open-fullscreen-btn" class="btn-ghost-xs" type="button">Open in new tab</button>
+            </div>
+          </div>
+          <div class="preview-frame-wrap">
+            <iframe id="preview-iframe" title="Live template preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+
+        <!-- Code Pane (HTML/CSS/JS split or combined) -->
+        <div id="pane-html" class="tab-pane">
+          <div class="code-toolbar">
+            <div class="subfile-tabs" id="subfile-tabs">
+              <button class="subfile-btn active" data-subfile="full" type="button">index.html (Standalone)</button>
+              <button class="subfile-btn" data-subfile="html" type="button">Markup</button>
+              <button class="subfile-btn" data-subfile="css" type="button">styles.css</button>
+              <button class="subfile-btn" data-subfile="js" type="button">script.js</button>
+            </div>
+            <button id="copy-code-btn" class="btn-secondary-sm" type="button">Copy code</button>
+          </div>
+          <pre class="code-block"><code id="code-viewer"></code></pre>
+        </div>
+
+        <!-- React Pane -->
+        <div id="pane-react" class="tab-pane">
+          <div class="code-toolbar">
+            <span class="file-label" id="react-filename">Component.jsx</span>
+            <button id="copy-react-btn" class="btn-secondary-sm" type="button">Copy React code</button>
+          </div>
+          <pre class="code-block"><code id="react-viewer"></code></pre>
+        </div>
+
+        <!-- Prompt Pane -->
+        <div id="pane-prompt" class="tab-pane">
+          <div class="code-toolbar">
+            <span class="file-label">PROMPT.md — Paste into Claude, Cursor, or v0</span>
+            <button id="copy-prompt-btn" class="btn-secondary-sm" type="button">Copy prompt</button>
+          </div>
+          <pre class="code-block prompt-block"><code id="prompt-viewer"></code></pre>
+        </div>
+
+        <!-- Info Sidebar -->
+        <aside id="pane-details" class="modal-sidebar">
+          <div class="sidebar-block">
+            <h3>About this build</h3>
+            <p id="modal-description"></p>
+          </div>
+          <div class="sidebar-block">
+            <h3>Made for</h3>
+            <ul id="modal-made-for" class="made-for-list"></ul>
+          </div>
+          <div class="sidebar-block">
+            <h3>Stack</h3>
+            <div id="modal-stack" class="stack-tags"></div>
+          </div>
+          <div class="sidebar-block sidebar-free-box">
+            <p class="free-box-title">Free &amp; Open Access</p>
+            <p class="free-box-text">Full source code and downloadable ZIP bundle included at no cost for personal and
+              client builds.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works Modal -->
+  <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="info-modal-card">
+      <header class="modal-header">
+        <h2 id="info-title">How CrestUI Works</h2>
+        <button id="close-info-btn" class="btn-icon" type="button" aria-label="Close">&times;</button>
+      </header>
+      <div class="info-body">
+        <p>
+          <strong>CrestUI</strong> is an open-access template and motion gallery built with 100% original code.
+          It mirrors the core browsing workflow of curated motion libraries while removing every paywall and login gate:
+        </p>
+        <ol>
+          <li><strong>Browse by type:</strong> Switch between full Templates, interactive Components, WebGL/Canvas
+            Shaders, Page Sections, and Dashboard UI Screens.</li>
+          <li><strong>Live sandbox previews:</strong> Every item runs live inside an isolated
+            <code>&lt;iframe&gt;</code> so you can test scroll effects, drag interactions, and shaders immediately.
+          </li>
+          <li><strong>Inspect &amp; copy any code:</strong> View the standalone HTML, split CSS/JS, React component, or
+            AI rebuild prompt with one-click copy.</li>
+          <li><strong>Download ready-to-run files:</strong> Export either a single self-contained <code>.html</code>
+            file or a full <code>.zip</code> archive containing HTML, CSS, JS, React JSX, and Prompt Markdown.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "crestui",
+  "version": "1.0.0",
+  "description": "Open-source interactive motion template, component, shader, section, and UI library with free code access and downloads.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "google-auth-library": "^11.3.4",
+    "pg": "^8.23.1"
+  }
+}
