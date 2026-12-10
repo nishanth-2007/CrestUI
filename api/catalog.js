@@ -17,8 +17,9 @@ const ALLOWED_FILES = new Set([
   "websites-lifestyle.js",
 ]);
 
-function wrapModule(filename, extraImports = "", exportNames = []) {
-  let src = fs.readFileSync(path.join(__dirname, "_catalog", filename), "utf8");
+function wrapModule(baseName, extraImports = "", exportNames = []) {
+  const txtName = baseName.replace(/\.js$/, ".txt");
+  let src = fs.readFileSync(path.join(__dirname, "_catalog", txtName), "utf8");
   src = src.replace(/^\s*import\s+[^;]+;\s*$/gm, "");
   src = src.replace(/\bexport\s+(?=(?:const|let|var|function)\b)/g, "");
   return `(() => {\n${extraImports}\n${src}\nreturn { ${exportNames.join(", ")} };\n})()`;
@@ -106,7 +107,8 @@ module.exports = async (req, res) => {
       return res.end(bundle.code);
     }
 
-    const filePath = path.join(__dirname, "_catalog", file);
+    const txtFile = file.replace(/\.js$/, ".txt");
+    const filePath = path.join(__dirname, "_catalog", txtFile);
     const content = await fs.promises.readFile(filePath, "utf8");
     res.end(content);
   } catch (err) {
