@@ -11,14 +11,14 @@ const {
   handleLogout,
   handleMe,
   handleGoogle,
-} = require("./lib/db-auth");
-const handleCatalog = require("./api/catalog");
+} = require("../lib/db-auth");
+const handleCatalog = require("../api/catalog");
 
 loadDotEnv();
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
-const ROOT = path.resolve(__dirname);
+const ROOT = path.resolve(__dirname, "..");
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -35,14 +35,13 @@ const MIME_TYPES = {
 };
 
 const BLOCKED_EXACT = new Set([
-  "/server.js",
   "/package.json",
   "/package-lock.json",
   "/vercel.json",
   "/readme.md",
 ]);
 
-const BLOCKED_PREFIXES = ["/api/", "/lib/", "/node_modules/", "/js/catalog/"];
+const BLOCKED_PREFIXES = ["/api/", "/lib/", "/scripts/", "/node_modules/", "/js/catalog/"];
 
 function isBlockedPath(relPath) {
   const lower = relPath.toLowerCase();

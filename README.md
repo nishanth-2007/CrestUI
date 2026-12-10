@@ -13,7 +13,7 @@ Copy `.env.example` to `.env` and fill in your credentials (also set them in Ver
 
 ```bash
 npm install
-node server.js
+npm start
 ```
 
 Then open **http://127.0.0.1:3000** in your browser.
@@ -29,5 +29,5 @@ Then open **http://127.0.0.1:3000** in your browser.
 - `lib/db-auth.js` — PostgreSQL (TCP + Neon HTTPS fallback) session auth, rate limiting, and validation
 - `api/auth/*.js` & `api/catalog.js` — Vercel serverless routes and session-gated catalog endpoints
 - `api/_catalog/*.js` — Template catalog modules and HTML/ZIP project builder (served only to signed-in sessions)
-- `server.js` — Local Node server with path-hardened static serving, security headers, and API routing
+- `scripts/dev-server.js` — Local Node server with path-hardened static serving, security headers, and API routing
 - `vercel.json` — Clean URLs, `/api/catalog/:file` rewrite, and security headers for Vercel deployment
